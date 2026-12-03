@@ -43,6 +43,7 @@ const loginUserIntoDB = async (payload: {email:string, password:string}) => {
 
         const accessToken = jwt.sign(jwtPayload, "kdf823@ud7^fsj8734jf", {expiresIn: "1d"});
 
+        delete user.rows[0].password; //don't show pass
         return {accessToken, user: user.rows[0]};
 
 };

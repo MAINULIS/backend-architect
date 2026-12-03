@@ -106,7 +106,6 @@ const updateAUser = async (req: Request, res: Response) => {
         });
     }
 };
-
 //* Delete a user
 const deleteAUser = async (req: Request, res: Response) => {
     try {
