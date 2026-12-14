@@ -4,8 +4,10 @@ import config from '../config';
 import { pool } from '../db';
 
 // authorization (401 = un authorization code)
-const auth = async(req: Request, res: Response, next: NextFunction) => {
-
+// Higher order function
+const auth = (...roles : any) => {
+    return async(req: Request, res: Response, next: NextFunction) => {
+        console.log(roles);
     // * 1. check if the token exist 
     // * 2. verify token 
     // * 3. check if the user exists
@@ -43,6 +45,7 @@ const auth = async(req: Request, res: Response, next: NextFunction) => {
         req.user = decode;
         // console.log(req);
     next();
+}
 }
 
 export default auth;
