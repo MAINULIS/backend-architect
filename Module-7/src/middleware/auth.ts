@@ -5,6 +5,7 @@ import { pool } from '../db';
 
 // authorization (401 = un authorization code)
 const auth = async(req: Request, res: Response, next: NextFunction) => {
+
     // * 1. check if the token exist 
     // * 2. verify token 
     // * 3. check if the user exists
@@ -38,7 +39,9 @@ const auth = async(req: Request, res: Response, next: NextFunction) => {
             message: "Forbidden User !"
         });
     }   
-    
+        // console.log(req); req: {body: "", user: ""}
+        req.user = decode;
+        // console.log(req);
     next();
 }
 
