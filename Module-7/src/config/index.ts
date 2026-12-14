@@ -5,7 +5,7 @@ dotenv.config({path: path.join(process.cwd(), ".env")});
 
 const config = {
     port: process.env.PORT,
-    dbString: String(process.env.DB_URL),
+    dbString: process.env.DB_URL as string, jwt_secret: process.env.JWT_SECRET as string,
 };
 
 
